@@ -13,7 +13,7 @@ jobs:
   # Job 1: Build both Release and Debug in parallel matrix
   build:
     name: Build (${{ matrix.build_type }})
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -31,6 +31,7 @@ jobs:
           submodules: "recursive"
           
       - name: Remove untrusted Homebrew tap warnings
+        if: runner.os == 'macOS'
         run: brew untap aws/tap || true
 
       - name: Setup environment
