@@ -111,7 +111,7 @@ jobs:
   upload-release-artifacts:
     name: Upload Release Artifacts
     needs: build
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     steps:
       - name: Download raw release output
         uses: actions/download-artifact@v7
@@ -130,7 +130,7 @@ jobs:
   upload-debug-artifacts:
     name: Upload Debug Artifacts
     needs: build
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     steps:
       - name: Download raw debug output
         uses: actions/download-artifact@v7
@@ -150,7 +150,7 @@ jobs:
     name: Create GitHub Release
     needs: [upload-release-artifacts, upload-debug-artifacts]
     if: github.event_name != 'pull_request'
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     steps:
       - name: Check out
         uses: actions/checkout@v6
