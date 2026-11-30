@@ -1,117 +1,200 @@
-name: Build MagiskV
+name: Magisk Complete Build
 
 on:
-    push:
-        branches: [main, master]
-    pull_request:
-        branches: [main, master]
-    workflow_dispatch:
+  push:
+    branches: [main, test]
+  pull_request:
+    branches: [main, test]
+  workflow_dispatch:
+
+permissions: write-all
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
+  # Job 1: Build both Release and Debug in parallel matrix
+  build:
+    name: Build (${{ matrix.build_type }})
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [release, debug]
+        include:
+          - build_type: release
+            flag: "-vr"
+          - build_type: debug
+            flag: "-v"
 
-        permissions:
-            contents: write
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          submodules: "recursive"
+          
+      - name: Remove untrusted Homebrew tap warnings
+        run: brew untap aws/tap || true
 
-        strategy:
-            matrix:
-                build_type: [release]
+      - name: Setup environment
+        id: setup
+        uses: ./.github/actions/setup
+        with:
+          is-asset-build: true
+          cache-key-prefix: ${{ matrix.build_type }}
 
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v4
-              with:
-                  submodules: recursive
-                  fetch-depth: 1
+      - name: Chmod build.py
+        run: chmod +x build.py
 
-            - name: Install dependencies
-              run: |
-                  sudo apt-get update
-                  sudo apt-get install -y ccache python3 python3-pip gh
-            - name: Cache pip
-              uses: actions/cache@v4
-              with:
-                  path: ~/.cache/pip
-                  key: pip-${{ runner.os }}-${{ hashFiles('**/requirements.txt') }}
-                  restore-keys: |
-                      pip-${{ runner.os }}-
-            - name: Setup ccache
-              run: |
-                  mkdir -p ~/.ccache
-                  echo "CCACHE_DIR=$HOME/.ccache" >> $GITHUB_ENV
-                  echo "CCACHE_MAXSIZE=3G" >> $GITHUB_ENV
-                  echo "/usr/lib/ccache" >> $GITHUB_PATH
-                  ccache --max-size=3G
-            - name: Cache ccache
-              uses: actions/cache@v4
-              with:
-                  path: ~/.ccache
-                  key: ccache-${{ runner.os }}-${{ hashFiles('**/*.c','**/*.cpp','**/*.h') }}
-                  restore-keys: |
-                      ccache-${{ runner.os }}-
-            - name: Cache Gradle
-              uses: actions/cache@v4
-              with:
-                  path: |
-                      ~/.gradle/caches
-                      ~/.gradle/wrapper
-                  key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*','**/gradle-wrapper.properties') }}
-                  restore-keys: |
-                      gradle-${{ runner.os }}-
-            - name: Setup Java
-              uses: actions/setup-java@v4
-              with:
-                  distribution: temurin
-                  java-version: 17
-                  cache: gradle
+      - name: Complete ${{ matrix.build_type }} build
+        run: ./build.py ${{ matrix.flag }} all
 
-            - name: Setup environment
-              uses: ./.github/actions/setup
-              with:
-                  is-asset-build: true
-            - name: Build Magisk
-              run: |
-                  if [ "${{ matrix.build_type }}" = "release" ]; then
-                      python build.py -vr all
-                  else
-                      python build.py -v all
-                  fi
-            - name: Stop Gradle
-              run: ./app/gradlew --stop
+      - name: Stop gradle daemon
+        run: ./app/gradlew --stop
 
-            - name: Upload artifact
-              uses: actions/upload-artifact@v4
-              with:
-                  name: magisk_${{ matrix.build_type }}
-                  path: out/app-release.apk
+      - name: Stop sccache server
+        if: always()
+        run: sccache --stop-server || true
 
-            - name: Create GitHub Release
-              env:
-                  GH_TOKEN: ${{ secrets.PAT_TOKEN }}
-              run: |
-                  if [ "${{ matrix.build_type }}" = "release" ]; then
-                      tag="build"
-                      file="out/app-release.apk"
-                  else
-                      tag="canary_build"
-                      file="out/app-debug.apk"
-                  fi
-                  commit=$(git rev-parse --short HEAD)
-                  branch=${GITHUB_REF#refs/heads/}
-                  build_time=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
-                  body=$(printf "MagiskV automated build\n\nBranch: %s\nCommit: %s\nBuild type: %s\nBuild time: %s\nActor: %s\nRepository: %s\n" \
-                      "$branch" \
-                      "$commit" \
-                      "${{ matrix.build_type }}" \
-                      "$build_time" \
-                      "$GITHUB_ACTOR" \
-                      "$GITHUB_REPOSITORY")
-                  gh release delete "$tag" -y || true
-                  git tag -d "$tag" || true
-                  git push origin :refs/tags/$tag || true
-                  git tag "$tag"
-                  git push origin "$tag"
-                  gh release create "$tag" "$file" \
-                      --title "MagiskV $tag" \
-                      --notes "$body"
+      # Caches are restored by the setup action and saved here at job end so
+      # freshly-generated data is captured even when the build fails (always()).
+      - name: Save sccache cache
+        if: always() && steps.setup.outputs.sccache-cache-hit != 'true' && steps.setup.outputs.sccache-cache-key != ''
+        uses: actions/cache/save@v5
+        with:
+          path: .sccache
+          key: ${{ steps.setup.outputs.sccache-cache-key }}
+
+      - name: Save Gradle dependency cache
+        if: always() && steps.setup.outputs.gradle-cache-hit != 'true' && steps.setup.outputs.gradle-cache-key != ''
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            .gradle/caches
+            .gradle/wrapper
+            !.gradle/caches/build-cache-*
+          key: ${{ steps.setup.outputs.gradle-cache-key }}
+
+      - name: Save Gradle build cache
+        if: always() && steps.setup.outputs.gradle-build-cache-hit != 'true' && steps.setup.outputs.gradle-build-cache-key != ''
+        uses: actions/cache/save@v5
+        with:
+          path: .gradle/caches/build-cache-*
+          key: ${{ steps.setup.outputs.gradle-build-cache-key }}
+
+      - name: Save ONDK cache
+        if: always() && steps.setup.outputs.ondk-cache-hit != 'true' && steps.setup.outputs.ondk-cache-key != ''
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ env.NDK_CACHE_PATH }}
+          key: ${{ steps.setup.outputs.ondk-cache-key }}
+
+      - name: Prune stale caches
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEEP_CACHES: "3"
+        run: python3 .github/scripts/prune-caches.py
+
+      - name: Upload native output staging artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: raw-native-${{ matrix.build_type }}
+          path: native/out/
+          compression-level: 0
+
+      - name: Upload build output staging artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: raw-build-${{ matrix.build_type }}
+          path: out/
+          compression-level: 0
+
+  # Job 2a: Release Artifact Node (Runs after Matrix Release build)
+  upload-release-artifacts:
+    name: Upload Release Artifacts
+    needs: build
+    runs-on: macos-26
+    steps:
+      - name: Download raw release output
+        uses: actions/download-artifact@v7
+        with:
+          name: raw-build-release
+          path: out
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-release
+          path: out/app-release.apk
+          compression-level: 9
+
+  # Job 2b: Debug Artifact Node (Runs after Matrix Debug build)
+  upload-debug-artifacts:
+    name: Upload Debug Artifacts
+    needs: build
+    runs-on: macos-26
+    steps:
+      - name: Download raw debug output
+        uses: actions/download-artifact@v7
+        with:
+          name: raw-build-debug
+          path: out
+
+      - name: Upload debug artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-debug
+          path: out/app-debug.apk
+          compression-level: 9
+
+  # Job 3: Final Node — Connects from both Release and Debug upload jobs
+  create-release:
+    name: Create GitHub Release
+    needs: [upload-release-artifacts, upload-debug-artifacts]
+    if: github.event_name != 'pull_request'
+    runs-on: macos-26
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+
+      - name: Download release APKs
+        uses: actions/download-artifact@v7
+        with:
+          name: app-release
+          path: out
+
+      - name: Download debug APKs
+        uses: actions/download-artifact@v7
+        with:
+          name: app-debug
+          path: out
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
+        run: |
+          tag="build"
+          apk="out/app-release.apk"
+          apkD="out/app-debug.apk"
+
+          commit=$(git rev-parse --short HEAD)
+          branch=${GITHUB_REF#refs/heads/}
+          build_time=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
+
+          body=$(printf "# Branch: %s\n# Commit: %s\n# Build time: %s\n" \
+          "$branch" \
+          "$commit" \
+          "$build_time")
+
+          gh release delete "$tag" -y --cleanup-tag || true
+          gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${tag}" || true
+
+          assets=()
+
+          if [ -f "$apk" ]; then
+              echo "Release APK found."
+              assets+=("$apk")
+              assets+=("$apkD")
+          fi
+
+          gh release create "$tag" "${assets[@]}" \
+              --title "MagiskV Complete Build" \
+              --notes "$body"
