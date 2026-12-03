@@ -172,30 +172,73 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
         run: |
-          tag="build"
+          set -euo pipefail
+
+          version=$(sed -n 's/^version=//p' config.prop | head -n1)
+          code=$(sed -n 's/^magisk.versionCode=//p' app/gradle.properties | head -n1)
+          branch=${GITHUB_REF#refs/heads/}
+          commit=$(git rev-parse --short HEAD)
+          build_time=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
           apk="out/app-release.apk"
           apkD="out/app-debug.apk"
 
-          commit=$(git rev-parse --short HEAD)
-          branch=${GITHUB_REF#refs/heads/}
-          build_time=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          if [ -z "$version" ]; then
+              echo "Could not determine version from config.prop" >&2
+              exit 1
+          fi
+          if [ -z "$code" ]; then
+              echo "Could not determine versionCode from app/gradle.properties" >&2
+              exit 1
+          fi
 
-          body=$(printf "# Branch: %s\n# Commit: %s\n# Build time: %s\n" \
-          "$branch" \
-          "$commit" \
-          "$build_time")
+          flags=()
+          if [ "$branch" = "main" ]; then
+              tag="v${version}"
+              title="MagiskV v${version}"
+              version_label="${version}"
+          else
+              tag="canary-${code}"
+              title="MagiskV Canary ${code}"
+              version_label="${code}"
+              flags+=(--prerelease)
+          fi
+
+          link="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/app-release.apk"
+          changelog="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${branch}/docs/changelog.md"
+
+          VERSION="$version_label" VERSION_CODE="$code" LINK="$link" NOTE="$changelog" \
+          python3 - <<'PY'
+          import json, os
+          data = {
+              "magisk": {
+                  "version": os.environ["VERSION"],
+                  "versionCode": int(os.environ["VERSION_CODE"]),
+                  "link": os.environ["LINK"],
+                  "note": os.environ["NOTE"],
+              }
+          }
+          with open("out/update.json", "w") as f:
+              json.dump(data, f, indent=2)
+              f.write("\n")
+          PY
+
+          body=$(printf "# Branch: %s\n# Commit: %s\n# Build time: %s\n\nDownload: %s\n" \
+              "$branch" \
+              "$commit" \
+              "$build_time" \
+              "$link")
 
           gh release delete "$tag" -y --cleanup-tag || true
           gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${tag}" || true
 
           assets=()
-
           if [ -f "$apk" ]; then
               echo "Release APK found."
               assets+=("$apk")
               assets+=("$apkD")
           fi
+          assets+=("out/update.json")
 
-          gh release create "$tag" "${assets[@]}" \
-              --title "MagiskV Complete Build" \
+          gh release create "$tag" "${assets[@]}" "${flags[@]}" \
+              --title "$title" \
               --notes "$body"

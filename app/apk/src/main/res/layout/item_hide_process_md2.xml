@@ -39,6 +39,7 @@
             tools:text="su.android" />
 
         <com.google.android.material.switchmaterial.SwitchMaterial
+            style="@style/WidgetFoundation.Switch"
             android:id="@+id/hide_process_checkbox"
             android:checked="@={item.enabled}"
             android:layout_width="wrap_content"

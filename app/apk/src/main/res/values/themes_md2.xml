@@ -43,31 +43,33 @@
     <!--1st party themes-->
 
     <style name="ThemeFoundationMD2.Piplup">
-        <item name="colorPrimary">#4EAFF5</item>
-        <item name="colorPrimaryVariant">#804EAFF5</item>
-        <item name="colorSecondary">#3E78AF</item>
-        <item name="colorSecondaryVariant">#803E78AF</item>
-        <item name="colorSurface">#F9F9F9</item>
-        <item name="colorSurfaceVariant">#EEEEEE</item>
-        <item name="colorSurfaceSurfaceVariant">?colorSurface</item>
-        <item name="colorOnPrimary">#F9F9F9</item>
-        <item name="colorOnPrimaryVariant">#D9E6E6E6</item>
-        <item name="colorOnSecondary">#F9F9F9</item>
+        <item name="colorPrimary">#3482FF</item>
+        <item name="colorPrimaryVariant">#803482FF</item>
+        <item name="colorSecondary">#12B76A</item>
+        <item name="colorSecondaryVariant">#8012B76A</item>
+        <item name="colorSurface">#F2F3F7</item>
+        <item name="colorSurfaceVariant">#FFFFFF</item>
+        <item name="colorSurfaceSurfaceVariant">#EBEDF2</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorOnPrimaryVariant">#E6FFFFFF</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
         <item name="colorOnBackground">?colorOnSurface</item>
-        <item name="colorError">#CC0047</item>
-        <item name="colorOnError">#F9F9F9</item>
-        <item name="colorOnSurface">#444444</item>
-        <item name="colorOnSurfaceVariant">#BF444444</item>
-        <item name="colorDisabled">#808080</item>
-        <item name="colorDisabledVariant">#66808080</item>
+        <item name="colorError">#E5484D</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorOnSurface">#101114</item>
+        <item name="colorOnSurfaceVariant">#8A8F99</item>
+        <item name="colorDisabled">#9AA0A6</item>
+        <item name="colorDisabledVariant">#669AA0A6</item>
     </style>
 
+    <style name="ThemeFoundationMD2.Miuix" parent="ThemeFoundationMD2.Piplup" />
+
     <style name="ThemeFoundationMD2.Amoled" parent="ThemeFoundationMD2.Piplup">
-        <item name="colorSurface">#FFF</item>
-        <item name="colorOnPrimary">#FFF</item>
-        <item name="colorOnSecondary">#FFF</item>
-        <item name="colorOnBackground">#FFF</item>
-        <item name="colorOnError">#FFF</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorOnBackground">#FFFFFF</item>
+        <item name="colorOnError">#FFFFFF</item>
     </style>
 
     <style name="ThemeFoundationMD2.Rayquaza" parent="ThemeFoundationMD2.Piplup">
@@ -135,9 +137,9 @@
         <item name="colorSecondary">#5A5A5A</item>
         <item name="colorSecondaryVariant">#805A5A5A</item>
 
-        <item name="colorSurface">#FAFAFA</item>
-        <item name="colorSurfaceVariant">#EAEAEA</item>
-        <item name="colorSurfaceSurfaceVariant">?colorSurface</item>
+        <item name="colorSurface">#F2F3F7</item>
+        <item name="colorSurfaceVariant">#FFFFFF</item>
+        <item name="colorSurfaceSurfaceVariant">#EBEDF2</item>
 
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorOnPrimaryVariant">#D9FFFFFF</item>

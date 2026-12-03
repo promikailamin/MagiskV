@@ -1,0 +1,8 @@
+{
+  "magisk": {
+    "version": "30.7",
+    "versionCode": 30700,
+    "link": "https://github.com/promikailamin/MagiskV/releases/latest/download/app-release.apk",
+    "note": "https://promikailamin.github.io/MagiskV/changelog.md"
+  }
+}

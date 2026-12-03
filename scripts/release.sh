@@ -69,7 +69,7 @@ upload() {
   local code=$(grep_prop magisk.versionCode $GCONFIG)
   local ver=$(echo - | awk "{ print $code / 1000 }")
   local tag="v$ver"
-  local title="Magisk v$ver"
+  local title="MagiskV v$ver"
 
   local out=$(grep_prop outdir $CONFIG)
   if [ -z $out ]; then
@@ -77,16 +77,16 @@ upload() {
   fi
 
   git tag $tag
-  git push origin master
+  git push origin main
   git push --tags
 
   # Prepare release notes
   tail -n +3 $NOTES > release.md
 
   # Publish release
-  local release_apk="Magisk-v${ver}.apk"
+  local release_apk="MagiskV-v${ver}.apk"
   cp $out/app-release.apk $release_apk
-  gh release create --verify-tag $tag -p -t "$title" -F release.md $release_apk $out/app-debug.apk $NOTES
+  gh release create --verify-tag $tag -t "$title" -F release.md $release_apk $out/app-debug.apk $NOTES
 
   rm -f $release_apk release.md
 }

@@ -1,0 +1,97 @@
+name: Deploy update site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/**
+      - .github/workflows/pages.yml
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy update site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+
+      - name: Generate update.json from latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          release_json=$(gh api "repos/${REPO}/releases/latest" 2>/dev/null || true)
+          RELEASE_JSON="$release_json" REPO="$REPO" python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+
+          path = Path("docs/update.json")
+          raw = os.environ.get("RELEASE_JSON", "").strip()
+          if not raw:
+              print("No latest release found; keeping existing update.json")
+              raise SystemExit(0)
+
+          release = json.loads(raw)
+          tag = release.get("tag_name", "")
+          if tag.startswith("v"):
+              version = tag[1:]
+              try:
+                  version_code = int(round(float(version) * 1000))
+              except ValueError:
+                  version_code = -1
+          elif tag.startswith("canary-"):
+              version = tag.removeprefix("canary-")
+              try:
+                  version_code = int(version)
+              except ValueError:
+                  version_code = -1
+          else:
+              print(f"Unsupported release tag: {tag}; keeping existing update.json")
+              raise SystemExit(0)
+
+          link = next(
+              (a["browser_download_url"] for a in release.get("assets", [])
+               if a.get("name") == "app-release.apk"),
+              f"https://github.com/{os.environ['REPO']}/releases/download/{tag}/app-release.apk",
+          )
+
+          data = {
+              "magisk": {
+                  "version": version,
+                  "versionCode": version_code,
+                  "link": link,
+                  "note": f"https://{os.environ['REPO'].split('/')[0]}.github.io/{os.environ['REPO'].split('/')[1]}/changelog.md",
+              }
+          }
+          path.write_text(json.dumps(data, indent=2) + "\n")
+          print(f"Wrote {path} for {tag}")
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

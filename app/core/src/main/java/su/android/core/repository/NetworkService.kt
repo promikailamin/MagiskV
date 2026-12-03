@@ -87,7 +87,7 @@ class NetworkService(
 
     private inline fun Release.asCanaryInfo(selector: (ReleaseAssets) -> Boolean): UpdateInfo {
         return UpdateInfo(
-            version = name.substring(8, 16),
+            version = tag.removePrefix("canary-"),
             versionCode = versionCode,
             link = assets.find(selector)!!.url,
             note = "## $name\n\n$body"

@@ -13,7 +13,7 @@ enum class Theme(
         themeRes = R.style.ThemeFoundationMD2_Rayquaza
     ),
     Piplup(
-        themeName = "Piplup:D",
+        themeName = "Miuix",
         themeRes = R.style.ThemeFoundationMD2_Piplup
     ),
     PiplupAmoled(

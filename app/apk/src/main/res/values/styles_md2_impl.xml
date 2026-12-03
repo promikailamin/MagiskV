@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="WidgetFoundation.Appbar" parent="Widget.MaterialComponents.AppBarLayout.Surface" />
+    <style name="WidgetFoundation.Appbar" parent="Widget.MaterialComponents.AppBarLayout.Surface">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="elevation">0dp</item>
+    </style>
 
     <style name="WidgetFoundation.Toolbar" parent="Widget.MaterialComponents.Toolbar.Surface">
         <item name="titleTextAppearance">@style/AppearanceFoundation.Title</item>
@@ -14,13 +17,25 @@
         <item name="android:theme">@style/ThemeOverlay.MaterialComponents.ActionBar</item>
     </style>
 
+    <style name="WidgetFoundation.BottomNavigation" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">@drawable/bg_bottom_nav_miuix</item>
+        <item name="android:elevation">@dimen/miuix_elevation_floating</item>
+        <item name="itemIconTint">@color/color_menu_tint</item>
+        <item name="itemTextColor">@color/color_menu_tint</item>
+        <item name="itemRippleColor">?colorPrimaryVariant</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemHorizontalTranslationEnabled">false</item>
+        <item name="android:minHeight">@dimen/miuix_nav_height</item>
+    </style>
 
     <style name="WidgetFoundation.Card" parent="Widget.MaterialComponents.CardView">
         <item name="android:focusable">auto</item>
         <item name="cardBackgroundColor">?colorSurfaceVariant</item>
-        <item name="cardCornerRadius">@dimen/l_50</item>
-        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">@dimen/miuix_corner_card</item>
+        <item name="cardElevation">@dimen/miuix_elevation_card</item>
         <item name="cardPreventCornerOverlap">false</item>
+        <item name="cardUseCompatPadding">false</item>
+        <item name="strokeWidth">0dp</item>
     </style>
 
     <style name="WidgetFoundation.Card.Primary">
@@ -29,21 +44,28 @@
 
     <style name="WidgetFoundation.Card.Elevated">
         <item name="cardBackgroundColor">?colorSurfaceSurfaceVariant</item>
-        <item name="cardCornerRadius">@dimen/l_50</item>
-        <item name="cardElevation">@dimen/l_125</item>
+        <item name="cardCornerRadius">@dimen/miuix_corner_large</item>
+        <item name="cardElevation">@dimen/miuix_elevation_floating</item>
     </style>
-
 
     <style name="WidgetFoundation.Button" parent="Widget.MaterialComponents.Button">
         <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/miuix_button_height</item>
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">@dimen/l_50</item>
+        <item name="cornerRadius">@dimen/miuix_corner_pill</item>
+        <item name="android:paddingStart">@dimen/l1</item>
+        <item name="android:paddingEnd">@dimen/l1</item>
     </style>
 
     <style name="WidgetFoundation.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/miuix_button_height</item>
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">@dimen/l_50</item>
+        <item name="cornerRadius">@dimen/miuix_corner_pill</item>
         <item name="strokeColor">?colorPrimary</item>
         <item name="android:textColor">?colorPrimary</item>
     </style>
@@ -57,8 +79,12 @@
 
     <style name="WidgetFoundation.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">?colorPrimary</item>
+        <item name="iconTint">?colorPrimary</item>
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">@dimen/l_50</item>
+        <item name="cornerRadius">@dimen/miuix_corner_pill</item>
     </style>
 
     <style name="WidgetFoundation.Button.Text.OnPrimary">
@@ -66,7 +92,6 @@
         <item name="android:textColor">?colorOnPrimary</item>
         <item name="iconTint">?colorOnPrimary</item>
     </style>
-
 
     <style name="WidgetFoundation.Image">
         <item name="android:layout_width">32dp</item>
@@ -82,7 +107,6 @@
         <item name="android:layout_width">24dp</item>
         <item name="android:layout_height">24dp</item>
     </style>
-
 
     <style name="WidgetFoundation.Icon" parent="WidgetFoundation.Image.Big">
         <item name="android:padding">@dimen/l_75</item>
@@ -101,16 +125,25 @@
     <style name="WidgetFoundation.Checkbox" parent="Widget.AppCompat.CompoundButton.CheckBox">
         <item name="android:paddingStart">@dimen/l1</item>
         <item name="android:paddingEnd">@dimen/l1</item>
+        <item name="android:buttonTint">@color/color_primary_transient</item>
     </style>
 
     <style name="WidgetFoundation.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
         <item name="android:paddingStart">@dimen/l1</item>
         <item name="android:paddingEnd">@dimen/l1</item>
+        <item name="android:buttonTint">@color/color_primary_transient</item>
+    </style>
+
+    <style name="WidgetFoundation.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="thumbTint">@color/color_switch_thumb</item>
+        <item name="trackTint">@color/color_switch_track</item>
     </style>
 
     <style name="WidgetFoundation.ProgressBar" parent="Widget.AppCompat.ProgressBar.Horizontal">
         <item name="android:indeterminate">false</item>
         <item name="android:layout_height">4dp</item>
+        <item name="android:progressTint">?colorPrimary</item>
+        <item name="android:progressBackgroundTint">?colorSurfaceSurfaceVariant</item>
     </style>
 
     <style name="WidgetFoundation.ProgressBar.Indeterminate" parent="Widget.AppCompat.ProgressBar.Horizontal">

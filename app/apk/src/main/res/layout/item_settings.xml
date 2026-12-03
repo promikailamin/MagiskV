@@ -74,6 +74,7 @@
             </LinearLayout>
 
             <com.google.android.material.switchmaterial.SwitchMaterial
+                style="@style/WidgetFoundation.Switch"
                 android:id="@+id/selector_indicator"
                 goneUnless="@{item.showSwitch}"
                 isEnabled="@{item.enabled}"

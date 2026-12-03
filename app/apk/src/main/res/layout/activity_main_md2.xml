@@ -3,6 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <data />
+
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -40,15 +42,20 @@
 
         <su.android.widget.ConcealableBottomNavigationView
             android:id="@+id/main_navigation"
+            style="@style/WidgetFoundation.BottomNavigation"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/miuix_nav_height"
             android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginStart="@dimen/miuix_nav_margin"
+            android:layout_marginEnd="@dimen/miuix_nav_margin"
+            android:layout_marginBottom="@dimen/miuix_nav_margin"
             android:fitsSystemWindows="false"
-            android:paddingBottom="0dp"
+            android:paddingTop="@dimen/l_50"
+            android:paddingBottom="@dimen/l_50"
             app:fitsSystemWindowsInsets="start|end|bottom"
             app:itemHorizontalTranslationEnabled="false"
             app:itemIconTint="@color/color_menu_tint"
-            app:itemRippleColor="?colorPrimary"
+            app:itemRippleColor="?colorPrimaryVariant"
             app:itemTextAppearanceActive="@style/AppearanceFoundation.Tiny.Bold"
             app:itemTextAppearanceInactive="@style/AppearanceFoundation.Tiny.Bold"
             app:itemTextColor="@color/color_menu_tint"

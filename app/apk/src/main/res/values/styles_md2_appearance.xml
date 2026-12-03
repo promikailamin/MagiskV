@@ -4,6 +4,9 @@
     <!--region Display-->
     <style name="AppearanceFoundation.Large" parent="TextAppearance.AppCompat.Large">
         <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="AppearanceFoundation.Large.Secondary">
@@ -16,6 +19,8 @@
     <style name="AppearanceFoundation.Title" parent="TextAppearance.AppCompat.Title">
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="AppearanceFoundation.Title.OnPrimary">
@@ -27,6 +32,7 @@
     <!--region Body-->
     <style name="AppearanceFoundation.Body" parent="TextAppearance.AppCompat.Body1">
         <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
     <!--endregion-->
@@ -34,6 +40,7 @@
     <!--region Caption-->
     <style name="AppearanceFoundation.Caption" parent="TextAppearance.AppCompat.Caption">
         <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">13sp</item>
     </style>
 
     <style name="AppearanceFoundation.Caption.Variant">
@@ -53,7 +60,7 @@
     <!--region Tiny-->
     <style name="AppearanceFoundation.Tiny" parent="TextAppearance.AppCompat.Caption">
         <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">12sp</item>
     </style>
 
     <style name="AppearanceFoundation.Tiny.Bold">

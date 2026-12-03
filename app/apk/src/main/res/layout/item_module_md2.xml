@@ -90,6 +90,7 @@
                     tools:text="@tools:sample/lorem" />
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
+                    style="@style/WidgetFoundation.Switch"
                     android:id="@+id/module_indicator"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
