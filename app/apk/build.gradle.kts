@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     kotlin("plugin.parcelize")
+    alias(libs.plugins.compose.compiler)
     id("com.android.legacy-kapt")
     id("androidx.navigation.safeargs.kotlin")
 }
@@ -19,6 +20,7 @@ kapt {
 android {
     buildFeatures {
         dataBinding = true
+        compose = true
     }
 
     compileOptions {
@@ -56,6 +58,12 @@ dependencies {
     implementation(libs.fragment.ktx)
     implementation(libs.appcompat)
     implementation(libs.material)
+
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.runtime)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.ui)
+    implementation(libs.cupertino)
 
     // Make sure kapt runs with a proper kotlin-stdlib
     kapt(kotlin("stdlib"))

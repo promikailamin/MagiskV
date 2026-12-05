@@ -8,6 +8,7 @@
     <string name="install">Install</string>
     <string name="section_home">Home</string>
     <string name="section_theme">Themes</string>
+    <string name="cupertino_design">Cupertino design</string>
     <string name="denylist">DenyList</string>
 
     <!--Home-->
