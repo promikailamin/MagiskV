@@ -12,6 +12,7 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.ProgressBar
+import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.TextView
 import androidx.annotation.DrawableRes
@@ -31,11 +32,6 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.card.MaterialCardView
-import com.google.android.material.chip.Chip
-import com.google.android.material.slider.Slider
-import com.google.android.material.textfield.TextInputLayout
 import su.android.R
 import su.android.core.di.ServiceLocator
 import su.android.core.model.su.SuPolicy
@@ -130,13 +126,6 @@ fun setEnabled(view: View, isEnabled: Boolean) {
     view.isEnabled = isEnabled
 }
 
-@BindingAdapter("error")
-fun TextInputLayout.setErrorString(error: String) {
-    val newError = error.let { if (it.isEmpty()) null else it }
-    if (this.error == null && newError == null) return
-    this.error = newError
-}
-
 // md2
 
 @BindingAdapter(
@@ -188,29 +177,23 @@ fun RecyclerView.setDividers(dividerVertical: Drawable?, dividerHorizontal: Draw
     }
 }
 
-@BindingAdapter("icon")
+@BindingAdapter("cupertinoIcon")
 fun Button.setIconRes(res: Int) {
-    (this as MaterialButton).setIconResource(res)
+    if (res == 0) {
+        setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
+    } else {
+        setCompoundDrawablesRelativeWithIntrinsicBounds(res, 0, 0, 0)
+    }
 }
 
-@BindingAdapter("icon")
-fun Button.setIcon(drawable: Drawable) {
-    (this as MaterialButton).icon = drawable
-}
-
-@BindingAdapter("strokeWidth")
-fun MaterialCardView.setCardStrokeWidthBound(stroke: Float) {
-    strokeWidth = stroke.roundToInt()
+@BindingAdapter("cupertinoIcon")
+fun Button.setIcon(drawable: Drawable?) {
+    setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, null, null, null)
 }
 
 @BindingAdapter("onMenuClick")
 fun Toolbar.setOnMenuClickListener(listener: Toolbar.OnMenuItemClickListener) {
     setOnMenuItemClickListener(listener)
-}
-
-@BindingAdapter("onCloseClicked")
-fun Chip.setOnCloseClickedListenerBinding(listener: View.OnClickListener) {
-    setOnCloseIconClickListener(listener)
 }
 
 @BindingAdapter("progressAnimated")
@@ -310,37 +293,41 @@ fun Spinner.setAdapter(items: Array<Any>, layoutRes: Int) {
     adapter = ArrayAdapter(context, layoutRes, items)
 }
 
-@BindingAdapter("labelFormatter")
-fun Slider.setLabelFormatter(formatter: (Float) -> Int) {
-    setLabelFormatter { value -> resources.getString(formatter(value)) }
+@BindingAdapter("android:progress")
+fun SeekBar.setProgressCompat(progress: Int) {
+    if (this.progress != progress) this.progress = progress
 }
 
-@InverseBindingAdapter(attribute = "android:value")
-fun Slider.getValueBinding() = value
+@InverseBindingAdapter(attribute = "android:progress")
+fun SeekBar.getProgressBinding() = progress
 
-@BindingAdapter("android:valueAttrChanged")
-fun Slider.setListener(attrChange: InverseBindingListener) {
-    addOnSliderTouchListener(object : Slider.OnSliderTouchListener {
-        override fun onStartTrackingTouch(slider: Slider) = Unit
-        override fun onStopTrackingTouch(slider: Slider) = attrChange.onChange()
+@BindingAdapter("android:progressAttrChanged")
+fun SeekBar.setProgressListener(attrChange: InverseBindingListener) {
+    setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+        override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+            if (fromUser) attrChange.onChange()
+        }
+
+        override fun onStartTrackingTouch(seekBar: SeekBar?) = Unit
+        override fun onStopTrackingTouch(seekBar: SeekBar?) = Unit
     })
 }
 
-@InverseMethod("sliderValueToPolicy")
-fun policyToSliderValue(policy: Int): Float {
+@InverseMethod("sliderProgressToPolicy")
+fun policyToSliderProgress(policy: Int): Int {
     return when (policy) {
-        SuPolicy.DENY -> 1f
-        SuPolicy.RESTRICT -> 2f
-        SuPolicy.ALLOW -> 3f
-        else -> 1f
+        SuPolicy.DENY -> 0
+        SuPolicy.RESTRICT -> 1
+        SuPolicy.ALLOW -> 2
+        else -> 0
     }
 }
 
-fun sliderValueToPolicy(value: Float): Int {
-    return when (value) {
-        1f -> SuPolicy.DENY
-        2f -> SuPolicy.RESTRICT
-        3f -> SuPolicy.ALLOW
+fun sliderProgressToPolicy(progress: Int): Int {
+    return when (progress) {
+        0 -> SuPolicy.DENY
+        1 -> SuPolicy.RESTRICT
+        2 -> SuPolicy.ALLOW
         else -> SuPolicy.DENY
     }
 }

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="WidgetFoundation.Appbar" parent="Widget.MaterialComponents.AppBarLayout.Surface">
+    <style name="WidgetFoundation.Appbar" parent="android:Widget">
         <item name="android:background">@android:color/transparent</item>
-        <item name="elevation">0dp</item>
+        <item name="android:elevation">0dp</item>
     </style>
 
-    <style name="WidgetFoundation.Toolbar" parent="Widget.MaterialComponents.Toolbar.Surface">
+    <style name="WidgetFoundation.Toolbar" parent="Widget.AppCompat.Toolbar">
         <item name="titleTextAppearance">@style/AppearanceFoundation.Title</item>
         <item name="titleTextColor">?colorOnSurface</item>
         <item name="subtitleTextAppearance">@style/AppearanceFoundation.Caption</item>
@@ -14,28 +14,21 @@
         <item name="android:background">@android:color/transparent</item>
         <item name="contentInsetStartWithNavigation">0dp</item>
         <item name="android:layout_height">?actionBarSize</item>
-        <item name="android:theme">@style/ThemeOverlay.MaterialComponents.ActionBar</item>
     </style>
 
-    <style name="WidgetFoundation.BottomNavigation" parent="Widget.MaterialComponents.BottomNavigationView">
+    <style name="WidgetFoundation.BottomNavigation" parent="android:Widget">
         <item name="android:background">@drawable/bg_bottom_nav_miuix</item>
         <item name="android:elevation">@dimen/miuix_elevation_floating</item>
-        <item name="itemIconTint">@color/color_menu_tint</item>
-        <item name="itemTextColor">@color/color_menu_tint</item>
-        <item name="itemRippleColor">?colorPrimaryVariant</item>
-        <item name="labelVisibilityMode">labeled</item>
-        <item name="itemHorizontalTranslationEnabled">false</item>
         <item name="android:minHeight">@dimen/miuix_nav_height</item>
     </style>
 
-    <style name="WidgetFoundation.Card" parent="Widget.MaterialComponents.CardView">
+    <style name="WidgetFoundation.Card" parent="android:Widget">
         <item name="android:focusable">auto</item>
         <item name="cardBackgroundColor">?colorSurfaceVariant</item>
         <item name="cardCornerRadius">@dimen/miuix_corner_card</item>
         <item name="cardElevation">@dimen/miuix_elevation_card</item>
         <item name="cardPreventCornerOverlap">false</item>
         <item name="cardUseCompatPadding">false</item>
-        <item name="strokeWidth">0dp</item>
     </style>
 
     <style name="WidgetFoundation.Card.Primary">
@@ -48,49 +41,40 @@
         <item name="cardElevation">@dimen/miuix_elevation_floating</item>
     </style>
 
-    <style name="WidgetFoundation.Button" parent="Widget.MaterialComponents.Button">
+    <style name="WidgetFoundation.Button" parent="Widget.AppCompat.Button">
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">@dimen/miuix_button_height</item>
-        <item name="iconGravity">textStart</item>
-        <item name="iconPadding">@dimen/l_50</item>
-        <item name="cornerRadius">@dimen/miuix_corner_pill</item>
         <item name="android:paddingStart">@dimen/l1</item>
         <item name="android:paddingEnd">@dimen/l1</item>
+        <item name="android:background">@drawable/bg_button_cupertino</item>
+        <item name="android:textColor">?colorOnPrimary</item>
     </style>
 
-    <style name="WidgetFoundation.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+    <style name="WidgetFoundation.Button.Outlined" parent="Widget.AppCompat.Button">
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">@dimen/miuix_button_height</item>
-        <item name="iconGravity">textStart</item>
-        <item name="iconPadding">@dimen/l_50</item>
-        <item name="cornerRadius">@dimen/miuix_corner_pill</item>
-        <item name="strokeColor">?colorPrimary</item>
+        <item name="android:paddingStart">@dimen/l1</item>
+        <item name="android:paddingEnd">@dimen/l1</item>
+        <item name="android:background">@drawable/bg_button_outlined_cupertino</item>
         <item name="android:textColor">?colorPrimary</item>
     </style>
 
     <style name="WidgetFoundation.Button.Outlined.Error">
-        <item name="strokeColor">@color/color_error_transient</item>
-        <item name="rippleColor">@color/color_error_transient</item>
+        <item name="android:background">@drawable/bg_button_outlined_error_cupertino</item>
         <item name="android:textColor">@color/color_error_transient</item>
-        <item name="iconTint">@color/color_error_transient</item>
     </style>
 
-    <style name="WidgetFoundation.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
+    <style name="WidgetFoundation.Button.Text" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:textColor">?colorPrimary</item>
-        <item name="iconTint">?colorPrimary</item>
-        <item name="iconGravity">textStart</item>
-        <item name="iconPadding">@dimen/l_50</item>
-        <item name="cornerRadius">@dimen/miuix_corner_pill</item>
+        <item name="android:background">?selectableItemBackgroundBorderless</item>
     </style>
 
     <style name="WidgetFoundation.Button.Text.OnPrimary">
-        <item name="rippleColor">?colorOnPrimary</item>
         <item name="android:textColor">?colorOnPrimary</item>
-        <item name="iconTint">?colorOnPrimary</item>
     </style>
 
     <style name="WidgetFoundation.Image">

@@ -119,11 +119,13 @@ class MainActivity : NavigationActivity<ActivityMainMd2Binding>(), SplashScreenH
         }
         binding.mainNavigation.setOnItemReselectedListener {
             // https://issuetracker.google.com/issues/124538620
+            true
         }
         binding.mainNavigation.menu.apply {
             findItem(R.id.superuserFragment)?.isEnabled = Info.showSuperUser
             findItem(R.id.modulesFragment)?.isEnabled = Info.env.isActive && LocalModule.loaded()
         }
+        binding.mainNavigation.refresh()
 
         val section =
             if (intent.action == Intent.ACTION_APPLICATION_PREFERENCES)

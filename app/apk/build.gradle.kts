@@ -43,13 +43,11 @@ dependencies {
     implementation(project(":core"))
     coreLibraryDesugaring(libs.jdk.libs)
 
-    implementation(libs.indeterminate.checkbox)
     implementation(libs.rikka.layoutinflater)
     implementation(libs.rikka.insets)
     implementation(libs.rikka.recyclerview)
 
     implementation(libs.navigation.fragment.ktx)
-    implementation(libs.navigation.ui.ktx)
 
     implementation(libs.constraintlayout)
     implementation(libs.swiperefreshlayout)
@@ -57,7 +55,8 @@ dependencies {
     implementation(libs.transition)
     implementation(libs.fragment.ktx)
     implementation(libs.appcompat)
-    implementation(libs.material)
+    implementation(libs.cardview)
+    implementation(libs.coordinatorlayout)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.runtime)

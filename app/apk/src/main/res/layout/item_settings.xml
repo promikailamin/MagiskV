@@ -15,7 +15,7 @@
 
     </data>
 
-    <com.google.android.material.card.MaterialCardView
+    <androidx.cardview.widget.CardView
         style="@style/WidgetFoundation.Card"
         isEnabled="@{item.enabled}"
         android:layout_width="match_parent"
@@ -73,7 +73,7 @@
 
             </LinearLayout>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <androidx.appcompat.widget.SwitchCompat
                 style="@style/WidgetFoundation.Switch"
                 android:id="@+id/selector_indicator"
                 goneUnless="@{item.showSwitch}"
@@ -86,6 +86,6 @@
 
         </LinearLayout>
 
-    </com.google.android.material.card.MaterialCardView>
+    </androidx.cardview.widget.CardView>
 
 </layout>

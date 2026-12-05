@@ -1,135 +1,148 @@
 package su.android.widget;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.animation.StateListAnimator;
 import android.content.Context;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.customview.view.AbsSavedState;
+import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.interpolator.view.animation.FastOutLinearInInterpolator;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import su.android.R;
 
-public class ConcealableBottomNavigationView extends BottomNavigationView {
+public class ConcealableBottomNavigationView extends LinearLayout {
 
-    private static final int[] STATE_SET = {
-            R.attr.state_hidden
-    };
+    public interface OnItemSelectedListener {
+        boolean onMenuItemSelected(@NonNull MenuItem item);
+    }
 
+    private final MenuBuilder menu;
+    private OnItemSelectedListener selectedListener;
+    private OnItemSelectedListener reselectedListener;
     private boolean isHidden;
+
     public ConcealableBottomNavigationView(@NonNull Context context) {
         this(context, null);
     }
 
     public ConcealableBottomNavigationView(@NonNull Context context, @Nullable AttributeSet attrs) {
-        this(context, attrs, com.google.android.material.R.attr.bottomNavigationStyle);
+        this(context, attrs, 0);
     }
 
     public ConcealableBottomNavigationView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
-        this(context, attrs, defStyleAttr, com.google.android.material.R.style.Widget_Design_BottomNavigationView);
+        super(context, attrs, defStyleAttr);
+        setOrientation(HORIZONTAL);
+        setGravity(Gravity.CENTER_VERTICAL);
+        setBackgroundResource(R.drawable.bg_bottom_nav_miuix);
+        setElevation(getResources().getDimension(R.dimen.miuix_elevation_floating));
+        setClipToPadding(false);
+
+        menu = new MenuBuilder(context);
+        new MenuInflater(context).inflate(R.menu.menu_bottom_nav, menu);
+        rebuild();
     }
 
-    public ConcealableBottomNavigationView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
+    public Menu getMenu() {
+        return menu;
     }
 
-    private void recreateAnimator(int height) {
-        Animator toHidden = ObjectAnimator.ofFloat(this, "translationY", height);
-        toHidden.setDuration(175);
-        toHidden.setInterpolator(new FastOutLinearInInterpolator());
-        Animator toUnhidden = ObjectAnimator.ofFloat(this, "translationY", 0);
-        toUnhidden.setDuration(225);
-        toUnhidden.setInterpolator(new FastOutLinearInInterpolator());
-
-        StateListAnimator animator = new StateListAnimator();
-
-        animator.addState(STATE_SET, toHidden);
-        animator.addState(new int[]{}, toUnhidden);
-
-        setStateListAnimator(animator);
+    public void setOnItemSelectedListener(OnItemSelectedListener listener) {
+        selectedListener = listener;
     }
 
-    @Override
-    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
-
-        recreateAnimator(getMeasuredHeight());
+    public void setOnItemReselectedListener(OnItemSelectedListener listener) {
+        reselectedListener = listener;
     }
 
-    @Override
-    protected int[] onCreateDrawableState(int extraSpace) {
-        final int[] drawableState = super.onCreateDrawableState(extraSpace + 1);
-        if (isHidden()) {
-            mergeDrawableStates(drawableState, STATE_SET);
+    public void refresh() {
+        rebuild();
+    }
+
+    private void rebuild() {
+        removeAllViews();
+
+        for (int i = 0; i < menu.size(); i++) {
+            MenuItem item = menu.getItem(i);
+            boolean checked = item.isChecked();
+            boolean enabled = item.isEnabled();
+
+            LinearLayout entry = new LinearLayout(getContext());
+            entry.setOrientation(VERTICAL);
+            entry.setGravity(Gravity.CENTER);
+            entry.setClickable(true);
+            entry.setFocusable(true);
+            entry.setEnabled(enabled);
+            entry.setAlpha(enabled ? 1f : 0.4f);
+
+            int color = resolveColor(checked ? R.attr.colorSecondary : R.attr.colorOnSurfaceVariant);
+
+            ImageView icon = new ImageView(getContext());
+            Drawable drawable = item.getIcon();
+            if (drawable != null) {
+                drawable = drawable.mutate();
+                drawable.setState(checked
+                        ? new int[]{android.R.attr.state_checked}
+                        : new int[]{});
+            }
+            icon.setImageDrawable(drawable);
+            icon.setColorFilter(color);
+            entry.addView(icon, new LayoutParams(dp(24), dp(24)));
+
+            TextView title = new TextView(getContext());
+            title.setText(item.getTitle());
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            title.setTextColor(color);
+            title.setGravity(Gravity.CENTER);
+            entry.addView(title, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
+
+            final int index = i;
+            entry.setOnClickListener(v -> {
+                if (!item.isEnabled()) return;
+                boolean wasChecked = item.isChecked();
+                for (int j = 0; j < menu.size(); j++) {
+                    menu.getItem(j).setChecked(j == index);
+                }
+                rebuild();
+                OnItemSelectedListener listener = wasChecked ? reselectedListener : selectedListener;
+                if (listener != null) listener.onMenuItemSelected(item);
+            });
+
+            addView(entry, new LayoutParams(0, LayoutParams.MATCH_PARENT, 1f));
         }
-        return drawableState;
+    }
+
+    private int resolveColor(int attr) {
+        TypedValue value = new TypedValue();
+        getContext().getTheme().resolveAttribute(attr, value, true);
+        return value.data;
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     public boolean isHidden() {
         return isHidden;
     }
 
-    public void setHidden(boolean raised) {
-        if (isHidden != raised) {
-            isHidden = raised;
-            refreshDrawableState();
-        }
-    }
-
-    @NonNull
-    @Override
-    protected Parcelable onSaveInstanceState() {
-        SavedState state = new SavedState(super.onSaveInstanceState());
-        state.isHidden = isHidden();
-        return state;
-    }
-
-    @Override
-    protected void onRestoreInstanceState(Parcelable state) {
-        final SavedState ss = (SavedState) state;
-        super.onRestoreInstanceState(ss.getSuperState());
-
-        if (ss.isHidden) {
-            setHidden(isHidden);
-        }
-    }
-
-    static class SavedState extends AbsSavedState {
-
-        public boolean isHidden;
-
-        public SavedState(Parcel source) {
-            super(source, ConcealableBottomNavigationView.class.getClassLoader());
-            isHidden = source.readByte() != 0;
-        }
-
-        public SavedState(Parcelable superState) {
-            super(superState);
-        }
-
-        @Override
-        public void writeToParcel(Parcel out, int flags) {
-            super.writeToParcel(out, flags);
-            out.writeByte(isHidden ? (byte) 1 : (byte) 0);
-        }
-
-        public static final Creator<SavedState> CREATOR = new Creator<>() {
-
-            @Override
-            public SavedState createFromParcel(Parcel source) {
-                return new SavedState(source);
-            }
-
-            @Override
-            public SavedState[] newArray(int size) {
-                return new SavedState[size];
-            }
-        };
+    public void setHidden(boolean hidden) {
+        if (isHidden == hidden) return;
+        isHidden = hidden;
+        animate()
+                .translationY(hidden ? getHeight() : 0f)
+                .setDuration(hidden ? 175 : 225)
+                .setInterpolator(new FastOutLinearInInterpolator())
+                .start();
     }
 }

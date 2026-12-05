@@ -4,7 +4,7 @@ import android.content.Context
 import android.view.View
 import androidx.annotation.StringRes
 import androidx.navigation.NavDirections
-import com.google.android.material.snackbar.Snackbar
+import android.widget.Toast
 import su.android.arch.ActivityExecutor
 import su.android.arch.ContextExecutor
 import su.android.arch.NavigationActivity
@@ -90,20 +90,20 @@ class AddHomeIconEvent : ViewEvent(), ContextExecutor {
 
 class SnackbarEvent(
     private val msg: TextHolder,
-    private val length: Int = Snackbar.LENGTH_SHORT,
-    private val builder: Snackbar.() -> Unit = {}
+    private val length: Int = Toast.LENGTH_SHORT,
+    private val builder: Any.() -> Unit = {}
 ) : ViewEvent(), ActivityExecutor {
 
     constructor(
         @StringRes res: Int,
-        length: Int = Snackbar.LENGTH_SHORT,
-        builder: Snackbar.() -> Unit = {}
+        length: Int = Toast.LENGTH_SHORT,
+        builder: Any.() -> Unit = {}
     ) : this(res.asText(), length, builder)
 
     constructor(
         msg: String,
-        length: Int = Snackbar.LENGTH_SHORT,
-        builder: Snackbar.() -> Unit = {}
+        length: Int = Toast.LENGTH_SHORT,
+        builder: Any.() -> Unit = {}
     ) : this(msg.asText(), length, builder)
 
     override fun invoke(activity: UIActivity<*>) {

@@ -57,16 +57,6 @@ object LanguageSystem : BaseSettingsItem.Blank() {
         }
 }
 
-object Theme : BaseSettingsItem.Blank() {
-    override val icon = R.drawable.ic_paint
-    override val title = CoreR.string.section_theme.asText()
-}
-
-object Cupertino : BaseSettingsItem.Blank() {
-    override val icon = R.drawable.ic_paint
-    override val title = CoreR.string.cupertino_design.asText()
-}
-
 // --- App
 
 object AppSettings : BaseSettingsItem.Section() {

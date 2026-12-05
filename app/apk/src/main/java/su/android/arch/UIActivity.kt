@@ -16,10 +16,9 @@ import androidx.databinding.ViewDataBinding
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
-import com.google.android.material.snackbar.Snackbar
+import android.widget.Toast
 import su.android.BR
 import su.android.R
-import su.android.core.Config
 import su.android.core.base.ActivityExtension
 import su.android.core.base.IActivityExtension
 import su.android.core.isRunningAsStub
@@ -41,7 +40,7 @@ abstract class UIActivity<Binding : ViewDataBinding>
     open val snackbarAnchorView: View? get() = null
 
     init {
-        AppCompatDelegate.setDefaultNightMode(Config.darkTheme)
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
     }
 
     override fun attachBaseContext(base: Context) {
@@ -109,10 +108,9 @@ abstract class UIActivity<Binding : ViewDataBinding>
 
     fun showSnackbar(
         message: CharSequence,
-        length: Int = Snackbar.LENGTH_SHORT,
-        builder: Snackbar.() -> Unit = {}
-    ) = Snackbar.make(snackbarView, message, length)
-        .setAnchorView(snackbarAnchorView).apply(builder).show()
+        length: Int = Toast.LENGTH_SHORT,
+        builder: Any.() -> Unit = {}
+    ) = Toast.makeText(this, message, length).show()
 
     override fun onResume() {
         super.onResume()

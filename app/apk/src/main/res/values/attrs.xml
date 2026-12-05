@@ -12,12 +12,24 @@
     <!--Static-->
     <attr name="colorDisabled" format="color" />
     <attr name="colorDisabledVariant" format="color" />
+    <attr name="colorSurface" format="color" />
     <attr name="colorSurfaceVariant" format="color" />
+    <attr name="colorOnSurface" format="color" />
+    <attr name="colorOnPrimary" format="color" />
     <attr name="colorOnPrimaryVariant" format="color" />
+    <attr name="colorOnSecondary" format="color" />
+    <attr name="colorOnBackground" format="color" />
+    <attr name="colorOnError" format="color" />
+    <attr name="colorSecondary" format="color" />
+    <attr name="colorSecondaryVariant" format="color" />
+    <attr name="colorPrimaryVariant" format="color" />
     <attr name="colorOnSurfaceVariant" format="color" />
     <attr name="colorSurfaceSurfaceVariant" format="color" />
 
     <!--endregion-->
+
+    <attr name="cupertinoIcon" format="reference" />
+    <attr name="state_indeterminate" format="boolean" />
 
     <declare-styleable name="ConcealableView">
         <attr name="state_hidden" format="boolean" />

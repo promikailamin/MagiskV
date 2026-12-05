@@ -38,7 +38,7 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="su.android" />
 
-        <com.google.android.material.switchmaterial.SwitchMaterial
+        <androidx.appcompat.widget.SwitchCompat
             style="@style/WidgetFoundation.Switch"
             android:id="@+id/hide_process_checkbox"
             android:checked="@={item.enabled}"

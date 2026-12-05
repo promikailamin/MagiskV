@@ -40,6 +40,26 @@
 
     <style name="ThemeFoundationMD2" parent="Foundation.Default" />
 
+    <style name="ThemeFoundationMD2.Cupertino" parent="ThemeFoundationMD2">
+        <item name="colorPrimary">#007AFF</item>
+        <item name="colorPrimaryVariant">#80007AFF</item>
+        <item name="colorSecondary">#34C759</item>
+        <item name="colorSecondaryVariant">#8034C759</item>
+        <item name="colorSurface">#F2F2F7</item>
+        <item name="colorSurfaceVariant">#FFFFFF</item>
+        <item name="colorSurfaceSurfaceVariant">#E5E5EA</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorOnPrimaryVariant">#E6FFFFFF</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorOnBackground">?colorOnSurface</item>
+        <item name="colorError">#FF3B30</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorOnSurface">#000000</item>
+        <item name="colorOnSurfaceVariant">#8E8E93</item>
+        <item name="colorDisabled">#C7C7CC</item>
+        <item name="colorDisabledVariant">#66C7C7CC</item>
+    </style>
+
     <!--1st party themes-->
 
     <style name="ThemeFoundationMD2.Piplup">

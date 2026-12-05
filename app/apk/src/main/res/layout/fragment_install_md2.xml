@@ -32,7 +32,7 @@
             android:orientation="vertical"
             android:paddingTop="@dimen/l_50">
 
-            <com.google.android.material.card.MaterialCardView
+            <androidx.cardview.widget.CardView
                 style="@style/WidgetFoundation.Card"
                 gone="@{viewModel.skipOptions}"
                 android:layout_width="match_parent"
@@ -121,9 +121,9 @@
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </androidx.cardview.widget.CardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <androidx.cardview.widget.CardView
                 style="@style/WidgetFoundation.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -166,8 +166,7 @@
                             android:layout_height="wrap_content"
                             android:onClick="@{() -> viewModel.install()}"
                             android:text="@string/install_start"
-                            app:icon="@drawable/ic_forth_md2"
-                            app:iconGravity="textEnd" />
+                            app:cupertinoIcon="@drawable/ic_forth_md2" />
 
                     </LinearLayout>
 
@@ -210,9 +209,9 @@
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </androidx.cardview.widget.CardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <androidx.cardview.widget.CardView
                 style="@style/WidgetFoundation.Card"
                 gone="@{viewModel.notes.length == 0}"
                 android:layout_width="match_parent"
@@ -236,7 +235,7 @@
                     tools:text="@tools:sample/lorem/random"
                     tools:visibility="visible" />
 
-            </com.google.android.material.card.MaterialCardView>
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
 

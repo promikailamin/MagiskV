@@ -32,12 +32,12 @@
                 app:fitsSystemWindowsInsets="start|end|bottom"
                 app:items="@{viewModel.items}"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                app:layout_behavior="@string/appbar_scrolling_view_behavior"
                 tools:listitem="@layout/item_console_md2" />
 
         </HorizontalScrollView>
 
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        <Button
+            style="@style/WidgetFoundation.Button"
             android:id="@+id/restart_btn"
             android:visibility="gone"
             android:layout_width="wrap_content"
@@ -53,9 +53,7 @@
             android:textAllCaps="false"
             android:textColor="?colorOnPrimary"
             android:textStyle="bold"
-            app:backgroundTint="?colorPrimary"
-            app:icon="@drawable/ic_restart"
-            app:iconTint="?colorOnPrimary"
+            app:cupertinoIcon="@drawable/ic_restart"
             app:layout_fitsSystemWindowsInsets="bottom" />
 
         <androidx.coordinatorlayout.widget.CoordinatorLayout

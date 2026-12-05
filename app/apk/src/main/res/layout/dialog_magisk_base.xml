@@ -128,8 +128,7 @@
                 android:focusable="@{data.buttonNeutral.isEnabled}"
                 android:onClick="@{() -> data.buttonNeutral.clicked()}"
                 android:text="@{data.buttonNeutral.message}"
-                app:icon="@{data.buttonNeutral.icon}"
-                app:iconGravity="textStart"
+                app:cupertinoIcon="@{data.buttonNeutral.icon}"
                 tools:icon="@drawable/ic_bug_md2"
                 tools:text="Button 1" />
 
@@ -152,7 +151,7 @@
                 android:focusable="@{data.buttonNegative.isEnabled}"
                 android:onClick="@{() -> data.buttonNegative.clicked()}"
                 android:text="@{data.buttonNegative.message}"
-                app:icon="@{data.buttonNegative.icon}"
+                app:cupertinoIcon="@{data.buttonNegative.icon}"
                 tools:icon="@drawable/ic_bug_md2"
                 tools:text="Button 1" />
 
@@ -168,8 +167,7 @@
                 android:focusable="@{data.buttonPositive.isEnabled}"
                 android:onClick="@{() -> data.buttonPositive.clicked()}"
                 android:text="@{data.buttonPositive.message}"
-                app:icon="@{data.buttonPositive.icon}"
-                app:iconGravity="textStart"
+                app:cupertinoIcon="@{data.buttonPositive.icon}"
                 tools:icon="@drawable/ic_bug_md2"
                 tools:text="Button 1" />
 
